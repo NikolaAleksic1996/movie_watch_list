@@ -1,0 +1,139 @@
+### Variables
+# Replace with your actual token after login
+@baseUrl = http://localhost:8000/api
+@token = 6|HH4CWAMwBvzqMs6BjIMgJ1qAkGAHcwz9sqv5wJ0400b8df0c
+
+###
+# AUTH
+###
+
+### Register
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "password_confirmation": "password123"
+}
+
+### Login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Logout
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
+
+###
+# WATCHLIST
+###
+
+### Add movie by IMDb ID
+POST {{baseUrl}}/watchlist
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "imdb_id": "tt0111161"
+}
+
+### Add movie by title
+POST {{baseUrl}}/watchlist
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "year": "2010",
+  "status": "to_watch"
+}
+
+### Add movie with all optional fields
+POST {{baseUrl}}/watchlist
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "imdb_id": "tt0468569",
+  "status": "watched",
+  "rating": 10,
+  "notes": "Best movie ever made.",
+  "watched_at": "2024-01-15"
+}
+
+### List watchlist (all)
+GET {{baseUrl}}/watchlist
+Authorization: Bearer {{token}}
+
+### List watchlist - filter by status
+GET {{baseUrl}}/watchlist?status=to_watch
+Authorization: Bearer {{token}}
+
+### List watchlist - filter by genre
+GET {{baseUrl}}/watchlist?genre=Drama
+Authorization: Bearer {{token}}
+
+### List watchlist - search by title
+GET {{baseUrl}}/watchlist?search=inception
+Authorization: Bearer {{token}}
+
+### List watchlist - paginate
+GET {{baseUrl}}/watchlist?per_page=5&page=1
+Authorization: Bearer {{token}}
+
+### List watchlist - combined filters
+GET {{baseUrl}}/watchlist?status=watched&genre=Crime&per_page=10
+Authorization: Bearer {{token}}
+
+### Get single item
+GET {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
+
+### Update status to watching
+PATCH {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "watching"
+}
+
+### Update status to watched (auto-sets watched_at)
+PATCH {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "watched",
+  "rating": 9,
+  "notes": "Great film, loved the ending."
+}
+
+### Update only notes
+PATCH {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "notes": "Watched with friends. Will rewatch."
+}
+
+### Clear notes
+PATCH {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "notes": null
+}
+
+### Remove from watchlist
+DELETE {{baseUrl}}/watchlist/1
+Authorization: Bearer {{token}}
